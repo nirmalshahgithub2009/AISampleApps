@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "core-banking-spec": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/tools/.venv/bin/python",
+      "args": ["${workspaceFolder}/tools/banking_openapi_mcp.py"]
+    }
+  }
+}
