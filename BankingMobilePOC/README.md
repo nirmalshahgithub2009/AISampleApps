@@ -1,97 +1,106 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Executive Proposal: Governed AI-Accelerated Mobile Engineering
 
-# Getting Started
+**Prepared by:** Mobile AI Architecture Lead  
+**Target Stack:** React Native (iOS & Android) + GitHub Copilot Agent Mode  
+**Compliance Scope:** OWASP Mobile Top 10 & RBI Digital Payment Security Controls
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 1. Executive Summary
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Adopting ad-hoc AI autocomplete tools in regulated banking environments creates unacceptable risks: API contract hallucinations, inconsistent Clean Architecture, and accidental PII exposure.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+This Proof of Concept (POC) establishes a **Governed AI Software Factory** inside VS Code. By combining **GitHub Copilot Agent Mode** with **Model Context Protocol (MCP)**, **Reusable Agent Skills**, **Workspace RAG**, and **Deterministic Security Hooks**, we accelerate React Native feature delivery by **3x–4x** while enforcing **OWASP Mobile Top 10 and RBI security controls** automatically at write-time.
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## 2. Target Enterprise Architecture (4-Layer Governance Model)
+
+Rather than relying on developer discipline or ad-hoc prompts, our architecture embeds banking standards directly into the repository lifecycle:
+
+```mermaid
+flowchart TB
+    Dev["👩‍💻 Mobile Engineer / VS Code<br/>GitHub Copilot Agent Mode"]
+
+    subgraph L1["Layer 1: Enterprise Context (MCP + RAG)"]
+        direction LR
+        MCP["🔌 Core Banking MCP Server<br/>(OpenAPI Schemas, IFSC Regex, BNK_* Codes)"]
+        RAG["📚 Workspace RAG & Copilot Spaces<br/>(RBI Security Circulars & Cooling-Off Rules)"]
+    end
+
+    subgraph L2["Layer 2: Standardized Workflows (Agent Skills)"]
+        direction LR
+        Instr["📜 Global Instructions<br/>(.github/copilot-instructions.md)"]
+        Skill["⚙️ build-banking-feature (SKILL.md)<br/>Service → Hook → Masked UI → Jest Tests"]
+    end
+
+    subgraph L3["Layer 3: Deterministic Guardrails (OS Hooks)"]
+        direction LR
+        Pre["🛡️ PreToolUse Hook<br/>Blocks AsyncStorage & .env Access"]
+        Post["🔍 PostToolUse Hook<br/>Blocks PII Console Logs & TS Errors"]
+    end
+
+    subgraph L4["Layer 4: Automated Compliance Audit (Custom Agent)"]
+        Audit["🕵️ @security-auditor (Read-Only Persona)<br/>OWASP Mobile Top 10 & RBI Diff Report"]
+    end
+
+    Dev <-->|"Queries Live Specs & Policies"| L1
+    Dev -->|"Executes Repeatable Workflow"| L2
+    L2 -->|"Intercepted on Every Tool Call"| L3
+    L3 -->|"Exit Code 2 Forces Auto-Fix"| Dev
+    L3 -->|"Verified Diff"| L4
+    L4 -->|"Severity-Ranked Audit Report"| Dev
 ```
 
-## Step 2: Build and run your app
+### Architectural Pillars
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- **Zero API Drift (MCP):** Copilot queries live Core Banking OpenAPI schemas (`X-Idempotency-Key`, IFSC regex `^[A-Z]{4}0[A-Z0-9]{6}$`, `BNK_*` error codes) instead of guessing payload structures.
+- **Architectural Consistency (Agent Skills):** Encodes our exact React Native folder structure, `react-native-keychain` storage, and Jest testing standards into repeatable, on-demand workflows (`SKILL.md`).
+- **Shift-Left InfoSec (Hooks):** OS-level shell scripts intercept every AI file edit and terminal command—blocking plaintext storage (`AsyncStorage`) or console PII logging (`mpin`, `accountNumber`, `otp`) _before_ code is saved.
+- **Automated Audit Trail (Custom Agents & RAG):** Grounded in internal RBI digital payment circulars (e.g., INR 50,000 cooling-off cap for new beneficiaries), a read-only Security Architect agent (`security-auditor.agent.md`) generates a severity-ranked compliance report prior to PR submission.
 
-### Android
+---
 
-```sh
-# Using npm
-npm run android
+## 3. Repository Governance Blueprint
 
-# OR using Yarn
-yarn android
+```text
+BankingMobilePOC/
+├── .vscode/
+│   └── mcp.json                           # Connects Copilot to Core Banking OpenAPI MCP Server
+├── docs/
+│   └── compliance/
+│       └── rbi-digital-payment-security.md # Grounded via Workspace RAG (@workspace)
+└── .github/
+    ├── copilot-instructions.md            # Global React Native & Keychain security standards
+    ├── copilot-review-instructions.md     # Automated GitHub PR review guardrails
+    ├── hooks/
+    │   ├── banking-guardrails.json        # Lifecycle hook configuration (PreToolUse / PostToolUse)
+    │   └── scripts/                       # Deterministic shell validators (exit code 2 self-healing)
+    ├── skills/
+    │   └── build-banking-feature/
+    │       └── SKILL.md                   # 5-phase end-to-end feature scaffolding workflow
+    └── agents/
+        └── security-auditor.agent.md      # Read-only OWASP Mobile & RBI compliance reviewer
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## 4. Projected Engineering ROI & KPIs
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Based on the validated POC (end-to-end IMPS Fund Transfer scaffolding, validation, unit testing, and security audit):
 
-```sh
-bundle install
-```
+| Engineering Metric                                       | Traditional Baseline       | Governed AI Workflow            | Projected Impact                           |
+| :------------------------------------------------------- | :------------------------- | :------------------------------ | :----------------------------------------- |
+| **Feature Scaffolding** _(Service + Hook + UI + Tests)_  | 2–3 Days                   | ~1–2 Hours                      | **~75%–85% faster** time-to-first-PR       |
+| **API Integration Bugs** _(Schema/Header mismatches)_    | Common in QA/UAT           | Near Zero (MCP-enforced)        | **~60% reduction** in integration rework   |
+| **Unit Test Coverage** _(Happy path + Error codes)_      | Often deferred             | Generated & executed inline     | **>85% baseline coverage** from Day 1      |
+| **InfoSec / SAST Rework** _(PII logs, insecure storage)_ | Caught late in CI/Pen-test | Blocked at write-time via Hooks | **Zero critical PII/storage leaks** in PRs |
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
-```
+## 5. Phased Rollout Roadmap (4 Weeks)
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+1. **Week 1 — Template Standardization:** Publish the `.github/` governance pack (`copilot-instructions.md`, security hooks, and `security-auditor.agent.md`) as a shared template across mobile repositories.
+2. **Week 2 — Live Spec & Design Integration:** Connect the Core Banking Swagger/OpenAPI registry and Figma Design System to `.vscode/mcp.json`.
+3. **Week 3 — Pilot Squad Execution:** Onboard 1 squad (5–6 React Native engineers) building a production sprint; measure PR cycle time, test coverage, and SAST findings against historical baselines.
+4. **Week 4 — Enterprise Scale & CI/CD Enforcement:** Roll out across all mobile squads and mirror local hooks into GitHub Actions / Copilot PR Code Review gates.
